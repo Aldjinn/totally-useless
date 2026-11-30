@@ -1,7 +1,5 @@
 package de.aldjinn;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.quarkus.qute.Template;
 import io.quarkus.qute.TemplateInstance;
 import io.quarkus.runtime.util.StringUtil;
@@ -13,6 +11,7 @@ import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.MediaType;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.jboss.logging.Logger;
+import tools.jackson.databind.ObjectMapper;
 
 import java.text.DateFormat;
 import java.util.Map;
@@ -67,7 +66,7 @@ public class IndexResource {
     @GET
     @Path("/ip/json")
     @Produces(MediaType.APPLICATION_JSON)
-    public String getRemoteIpJson() throws JsonProcessingException {
+    public String getRemoteIpJson() {
         var json = objectMapper.writeValueAsString(getIpHeaders());
         LOG.info(json);
         return json;
@@ -76,7 +75,7 @@ public class IndexResource {
     @GET
     @Path("/headers")
     @Produces(MediaType.APPLICATION_JSON)
-    public String getHeadersJson() throws JsonProcessingException {
+    public String getHeadersJson() {
         var json = objectMapper.writeValueAsString(getHeaders());
         LOG.info(json);
         return json;
